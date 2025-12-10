@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Savings Investment Record</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        h2 { color: #2C3E50; text-align: center; }
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .success-message {
+            color: green;
+            margin-top: 10px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        .actions a {
+            margin-right: 10px;
+            color: #3498db;
+            text-decoration: none;
+        }
+        .actions a:hover {
+            text-decoration: underline;
+        }
+        .add-btn {
+            padding: 10px 20px;
+            background-color: #27ae60;
+            color: white;
+            text-decoration: none;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        .add-btn:hover {
+            background-color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Savings Investment Record</h2>
+
+<!-- Display error message if exists -->
+<div th:if="${errorMessage}" class="error-message">
+    <p th:text="${errorMessage}"></p>
+</div>
+
+<!-- Display success message if exists -->
+<div th:if="${message}" class="success-message">
+    <p th:text="${message}"></p>
+</div>
+
+<p class="record-message">The following are the savings records:</p>
+
+<table>
+    <thead>
+    <tr>
+        <th style="display:none;">Raw Order</th>  <!-- invisible order column -->
+        <th>Customer Number</th>
+        <th>Customer Name</th>
+        <th>Customer Deposit</th>
+        <th>Number of Years</th>
+        <th>Savings Type</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="record : ${savingsRecords}">
+
+        <!-- HIDDEN RAW NUMBER TO PRESERVE ORIGINAL ORDER -->
+        <td style="display:none" th:text="${record.customerNumber}"></td>
+
+        <!-- DISPLAY FORMATTED CUSTOMER NUMBER -->
+        <td th:text="${#numbers.formatInteger(record.customerNumber, 3)}"></td>
+
+        <td th:text="${record.customerName}"></td>
+        <td th:text="${record.customerDeposit}"></td>
+        <td th:text="${record.numberOfYears}"></td>
+        <td th:text="${record.savingsType}"></td>
+
+        <td class="actions">
+            <a th:href="@{/savings/edit/{id}(id=${record.customerNumber})}">Edit</a>
+            <a th:href="@{/savings/delete/{id}(id=${record.customerNumber})}"
+               onclick="return confirm('Are you sure you want to delete?')">Delete</a>
+            <a th:href="@{/savings/projected-investment/{id}(id=${record.customerNumber})}">
+                <button style="padding:10px 20px; background-color:#2ecc71; color:white; border:none; cursor:pointer;">
+                    Projected Investment
+                </button>
+            </a>
+        </td>
+
+    </tr>
+    </tbody>
+</table>
+
+<a class="add-btn" href="/savings/add">Add New Record</a>
+
+</body>
+</html>

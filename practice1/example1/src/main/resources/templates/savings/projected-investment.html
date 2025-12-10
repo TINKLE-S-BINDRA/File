@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Projected Investment for Customer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            padding: 20px;
+        }
+        h2 {
+            color: #2C3E50;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            max-width: 200px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Projected table for Customer Number <span th:text="${customerNumber}"></span></h2>
+<p>Name: <span th:text="${customerName}"></span></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Year</th>
+        <th>Starting Amount</th>
+        <th>Interest</th>
+        <th>Ending Balance</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="projection : ${projections}">
+        <td th:text="${projection.year}"></td>
+        <td th:text="'$' + ${#numbers.formatDecimal(projection.startingAmount, 0, 2)}"></td>
+        <td th:text="'$' + ${#numbers.formatDecimal(projection.interest, 0, 2)}"></td>
+        <td th:text="'$' + ${#numbers.formatDecimal(projection.endBalance, 0, 2)}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Button to go back to the main savings list -->
+<button onclick="window.location.href='/savings'">Submit</button>
+
+</body>
+</html>
